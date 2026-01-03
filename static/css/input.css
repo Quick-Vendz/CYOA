@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+/* Auto-growing textarea for page edit */
+.grow-wrap {
+  display: grid;
+}
+.grow-wrap::after {
+  content: attr(data-replicated-value) " ";
+  white-space: pre-wrap;
+  visibility: hidden;
+  border: 1px solid #d1d5db; /* match textarea border */
+  padding: 1rem; /* match textarea padding */
+  font: inherit;
+  grid-area: 1 / 1 / 2 / 2;
+  min-height: 300px;
+}
+.grow-wrap > textarea {
+  resize: none;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+  padding: 1rem;
+  font: inherit;
+  grid-area: 1 / 1 / 2 / 2;
+  min-height: 300px;
+}
+
+/* Prevent layout shift from scrollbars */
+html {
+  overflow-y: scroll;
+}

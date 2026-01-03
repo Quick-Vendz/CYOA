@@ -1,0 +1,78 @@
+<div class="max-w-2xl mx-auto p-4 bg-white rounded-lg shadow-md">
+    <h2 class="text-2xl font-semibold mb-6">Edit {{ item.name }}</h2>
+    <form method="POST"
+        hx-post="{% url 'item_edit_view' item.id %}"
+        hx-target="#dashboard-content"
+        hx-swap="innerHTML">
+        {% csrf_token %}
+
+        <div class="rounded-md bg-yellow-50 p-4 mb-4">
+            <div class="flex">
+                <div class="shrink-0">
+                    <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="size-5 text-yellow-400">
+                        <path d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" fill-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-medium text-yellow-800">Important</h3>
+                    <div class="mt-2 text-sm text-yellow-700">
+                        <p>Changing an item will change how that item is used in ALL stories you have created. You may need to create a new version of the stat to avoid unintended effects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category -->
+        <div class="mb-4">
+            <label for="{{ form.category.id_for_label }}" class="block text-gray-700 font-medium mb-2">Category</label>
+            {{ form.category }}
+            {% if form.category.errors %}<p class="text-red-500 text-sm">{{ form.category.errors.0 }}</p>{% endif %}
+        </div>
+
+        <!-- Name -->
+        <div class="mb-4">
+            <label for="{{ form.name.id_for_label }}" class="block text-gray-700 font-medium mb-2">Item Name</label>
+            {{ form.name }}
+            {% if form.name.errors %}<p class="text-red-500 text-sm">{{ form.name.errors.0 }}</p>{% endif %}
+        </div>
+
+        <!-- Slug -->
+        <div class="mb-4">
+            <label for="{{ form.slug.id_for_label }}" class="block text-gray-700 font-medium mb-2">Item Slug</label>
+            {{ form.slug }}
+            {% if form.slug.errors %}<p class="text-red-500 text-sm">{{ form.slug.errors.0 }}</p>{% endif %}
+        </div>
+
+        <!-- Description -->
+        <div class="mb-4">
+            <label for="{{ form.description.id_for_label }}" class="block text-gray-700 font-medium mb-2">Description</label>
+            {{ form.description }}
+            {% if form.description.errors %}<p class="text-red-500 text-sm">{{ form.description.errors.0 }}</p>{% endif %}
+        </div>
+
+        <!-- Non-field errors -->
+        {% if form.non_field_errors %}<p class="text-red-500 text-sm">{{ form.non_field_errors }}</p>{% endif %}
+        <div class="flex justify-between">
+            <button
+                hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                hx-delete="{% url 'item_delete_view' item.id %}"
+                hx-target="#dashboard-content"
+                hx-swap="innerHTML"
+                class="px-6 py-2 bg-rose-600 text-white rounded-md hover:bg-rose-700 cursor-pointer">
+                Delete
+            </button>
+            <div>
+                <button
+                    hx-get="{% url 'item_database_view' %}?user_items=true"
+                    hx-target="#dashboard-content"
+                    hx-swap="innerHTML"
+                    class="mr-2 px-6 py-2 bg-neutral-300 text-neutral-900 rounded-md hover:bg-neutral-400 cursor-pointer">
+                    Cancel
+                </button>
+                <button type="submit" class="px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 cursor-pointer">
+                    Update
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

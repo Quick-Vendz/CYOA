@@ -1,0 +1,105 @@
+
+    <div class="min-h-screen bg-gradient-to-b from-amber-50 to-yellow-100 flex items-center justify-center p-4 relative">
+    <div class="max-w-2xl w-full bg-white shadow-2xl rounded-lg overflow-hidden border-4 border-amber-800 relative">
+
+        <!-- Book spine effect -->
+        <div class="bg-amber-900 h-8 flex items-center justify-center">
+            <span class="text-amber-100 text-sm font-serif font-bold tracking-wider">{{ story.title }}</span>
+        </div>
+
+        <!-- Story content -->
+        <div class="p-8 md:p-12 bg-gradient-to-b from-yellow-50 to-amber-50 min-h-[600px] relative">
+            <!-- Decorative corner -->
+            <div class="absolute top-4 left-4 w-16 h-16 border-l-4 border-t-4 border-amber-600 opacity-30"></div>
+            <div class="absolute bottom-4 right-4 w-16 h-16 border-r-4 border-b-4 border-amber-600 opacity-30"></div>
+
+            <!-- Story title -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-serif font-bold text-amber-900 mb-4 drop-shadow-sm">
+                    {{ story.title }}
+                </h1>
+                <div class="w-32 h-1 bg-amber-600 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Story image -->
+            {% if story.image %}
+                <div class="text-center mb-8">
+                    <img src="{{ story.image.url }}" alt="{{ story.title }}" class="max-w-full h-auto rounded-lg shadow-lg border-4 border-amber-200 mx-auto">
+                </div>
+            {% endif %}
+
+            <!-- Story details -->
+            <div class="prose prose-lg max-w-none text-gray-800 leading-relaxed font-serif mb-8 text-justify">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-serif font-bold text-amber-800 mb-2">Description</h2>
+                    <p class="">
+                        {{ story.description|safe|linebreaks }}
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="text-lg font-serif font-bold text-amber-800 mb-1">Genre</h3>
+                        <p class="text-gray-700">{{ genre }}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-serif font-bold text-amber-800 mb-1">Difficulty</h3>
+                        <p class="text-gray-700">{{ difficulty_level }}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-serif font-bold text-amber-800 mb-1">Maturity Rating</h3>
+                        <p class="text-gray-700">{{ maturity_rating }}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-serif font-bold text-amber-800 mb-1">Status</h3>
+                        <p class="text-gray-700">{{ story.status }}</p>
+                    </div>
+                </div>
+
+                {% if authors %}
+                    <div class="mb-6">
+                        <h3 class="text-lg font-serif font-bold text-amber-800 mb-1">Authors</h3>
+                        <p class="text-gray-700">{{ authors }}</p>
+                    </div>
+                {% endif %}
+
+                {% if publisher %}
+                    <div class="mb-6">
+                        <h3 class="text-lg font-serif font-bold text-amber-800 mb-1">Publisher</h3>
+                        <p class="text-gray-700">{{ publisher }}</p>
+                    </div>
+                {% endif %}
+
+                <div class="mb-6">
+                    <h3 class="text-lg font-serif font-bold text-amber-800 mb-1">Short Description</h3>
+                    <p class="text-gray-700 italic">{{ story.short_description }}</p>
+                </div>
+            </div>
+            <!-- Start/Continue Story Button -->
+            {% if last_page %}
+                <div class="text-center border-t-2 border-amber-300 pt-8">
+                    <a href="{% url 'page_detail' story.id last_page.page.id %}"
+                       class="inline-block px-8 py-4 bg-amber-600 hover:bg-amber-700 text-white font-serif font-bold text-xl rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200 border-2 border-amber-800">
+                        📖 Continue Your Adventure
+                    </a>
+                </div>
+            {% elif story.first_page %}
+                <div class="text-center border-t-2 border-amber-300 pt-8">
+                    <a href="{% url 'page_detail' story.id story.first_page.id %}"
+                       class="inline-block px-8 py-4 bg-amber-600 hover:bg-amber-700 text-white font-serif font-bold text-xl rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200 border-2 border-amber-800">
+                        📖 Start Your Adventure
+                    </a>
+                </div>
+            {% else %}
+                <div class="text-center border-t-2 border-amber-300 pt-8">
+                    <p class="text-xl font-serif text-amber-800 italic">This story is not yet available to play.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Page footer effect -->
+        <div class="bg-amber-900 h-6 flex items-center justify-end px-4">
+            <span class="text-amber-200 text-xs font-serif">Story Details</span>
+        </div>
+    </div>
+</div>

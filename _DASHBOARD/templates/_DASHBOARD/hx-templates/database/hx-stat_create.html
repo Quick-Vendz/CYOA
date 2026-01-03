@@ -1,0 +1,69 @@
+<div class="flex w-full h-full">
+    <div class="w-full p-4">
+        <div class="max-w-2xl mx-auto p-4 bg-white rounded-lg shadow-md w-full">
+            <h2 class="text-2xl font-semibold mb-6">Create New Stat</h2>
+            <form method="POST"
+                hx-post="{% url 'stat_create_view' %}"
+                hx-target="#dashboard-content"
+                hx-swap="innerHTML">
+                {% csrf_token %}
+
+                <!-- Category -->
+                <div class="mb-4">
+                    <label for="{{ form.category.id_for_label }}" class="block text-gray-700 font-medium mb-2">Category</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}<p class="text-red-500 text-sm">{{ form.category.errors.0 }}</p>{% endif %}    
+                </div>
+
+                <!-- Name -->
+                <div class="mb-4">
+                    <label for="{{ form.name.id_for_label }}" class="block text-gray-700 font-medium mb-2">Stat Name</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<p class="text-red-500 text-sm">{{ form.name.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Slug -->
+                <div class="mb-4">
+                    <label for="{{ form.slug.id_for_label }}" class="block text-gray-700 font-medium mb-2">Stat Slug</label>
+                    {{ form.slug }}
+                    {% if form.slug.errors %}<p class="text-red-500 text-sm">{{ form.slug.errors.0 }}</p>{% endif %}
+                </div>
+
+
+                <!-- Min, Max, Starting Value (same line) -->
+                <div class="flex space-x-4 mb-4 gap-4">
+                    <div class="flex-1">
+                        <label for="{{ form.min_value.id_for_label }}" class="block text-gray-700 font-medium mb-2">Minimum Value</label>
+                        {{ form.min_value }}
+                        {% if form.min_value.errors %}<p class="text-red-500 text-sm">{{ form.min_value.errors.0 }}</p>{% endif %}
+                    </div>
+                    <div class="flex-1">
+                        <label for="{{ form.max_value.id_for_label }}" class="block text-gray-700 font-medium mb-2">Maximum Value</label>
+                        {{ form.max_value }}
+                        {% if form.max_value.errors %}<p class="text-red-500 text-sm">{{ form.max_value.errors.0 }}</p>{% endif %}
+                    </div>
+                    <div class="flex-1">
+                        <label for="{{ form.starting_value.id_for_label }}" class="block text-gray-700 font-medium mb-2">Starting Value</label>
+                        {{ form.starting_value }}
+                        {% if form.starting_value.errors %}<p class="text-red-500 text-sm">{{ form.starting_value.errors.0 }}</p>{% endif %}
+                    </div>
+                </div>
+
+                <!-- Non-field errors -->
+                {% if form.non_field_errors %}<p class="text-red-500 text-sm">{{ form.non_field_errors }}</p>{% endif %}
+
+                <div class="flex justify-end">
+                    <button type="button" 
+                        hx-get="{% url 'stat_database_view' %}"
+                        hx-target="#dashboard-content"
+                        hx-swap="innerHTML"
+                        hx-push-url="true"
+                        class="px-6 py-2 mr-4 bg-neutral-300 text-neutral-800 rounded-md hover:bg-neutral-400 cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 cursor-pointer">Create Stat</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

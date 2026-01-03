@@ -1,0 +1,166 @@
+<div class="bg-gradient-to-b from-amber-50 to-yellow-100 p-4 relative min-h-screen" id="dashboard-content" data-scroll-position="{{ visited_page.page_vars.scroll_position|default:0 }}">
+    <!-- Debug Vars - Bottom Left -->
+    {% if global_vars or page_vars %}
+        <div class="fixed bottom-4 left-4 z-20 max-w-sm">
+            <div class="bg-gray-50 border-2 border-gray-200 rounded-lg shadow-lg p-4">
+                <h3 class="text-lg font-serif font-bold text-gray-900 mb-3">🔍 Debug Vars</h3>
+                <div class="text-sm">
+                    {% if global_vars %}
+                    <div class="mb-2">
+                        <strong class="text-gray-800">Global Vars:</strong>
+                        {% for key, value in global_vars.items %}
+                        <div class="ml-2 text-gray-700">{{ key }}: {{ value }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% if page_vars %}
+                    <div>
+                        <strong class="text-gray-800">Page Vars:</strong>
+                        {% for key, value in page_vars.items %}
+                        <div class="ml-2 text-gray-700">{{ key }}: {{ value }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% if visited_page.enemies %}
+                    <div class="mt-2">
+                        <strong class="text-gray-800">Enemies on this page:</strong>
+                        {% for enemy in visited_page.enemies %}
+                        <div class="ml-2 text-gray-700">{{ enemy.name }} (HP: {{ enemy.current_stamina }} / {{ enemy.stamina }})</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Player Stats UI - Top Left -->
+    <div class="absolute top-4 left-4 z-10">
+        <div class="bg-amber-200 text-amber-900 p-4 rounded-lg shadow-lg border-2 border-amber-600">
+            <h3 class="text-lg font-serif font-bold mb-3 text-center">Player Stats</h3>
+            <div class="space-y-2">
+                {% for stat in player_stats %}
+                    <div class="flex justify-between items-center">
+                        <span class="font-medium">{{ stat.name }}:</span>
+                        <span class="font-bold text-xl">{{ stat.current_value }} / {{ stat.max_value }}</span>
+                    </div>
+                {% empty %}
+                    <div class="text-center text-amber-900">No stats</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Debug Navigation - Top Right -->
+    {% if global_vars.debug %}
+    {% if previous_page or next_page %}
+        <div class="absolute top-4 right-4 z-10">
+            <div class="flex space-x-2">
+                {% if previous_page %}
+                    <button hx-get="{% url 'page_detail' story.id previous_page %}"
+                            hx-target="#dashboard-content"
+                            hx-swap="innerHTML"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-lg transition-colors duration-200 font-medium">
+                        ← Previous
+                    </button>
+                {% endif %}
+                {% if next_page %}
+                    <button hx-get="{% url 'page_detail' story.id next_page %}"
+                            hx-target="#dashboard-content"
+                            hx-swap="innerHTML"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-lg transition-colors duration-200 font-medium">
+                        Next →
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+    {% endif %}
+
+    <div class="max-w-2xl mx-auto h-full">
+        <div class="w-full bg-white shadow-2xl rounded-lg overflow-hidden border-4 border-amber-800 relative min-h-[calc(100vh-2rem)] flex flex-col">
+
+
+            <!-- Book spine effect -->
+            <div class="bg-amber-900 h-8 flex items-center justify-center">
+                <span class="text-amber-100 text-sm font-serif font-bold tracking-wider">{{ story.title }}</span>
+            </div>
+
+            <!-- Page content -->
+            <div class="p-8 md:p-12 bg-gradient-to-b from-yellow-50 to-amber-50 relative flex flex-col flex-grow" style="background-image: repeating-linear-gradient(to bottom, transparent, transparent 23px, rgba(0,0,0,0.05) 23px, rgba(0,0,0,0.05) 24px);">
+                <!-- Decorative corner -->
+                <div class="absolute top-4 left-4 w-16 h-16 border-l-4 border-t-4 border-amber-600 opacity-30"></div>
+                <div class="absolute bottom-4 right-4 w-16 h-16 border-r-4 border-b-4 border-amber-600 opacity-30"></div>
+
+                <!-- Page title -->
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl md:text-4xl font-serif font-bold text-amber-900 mb-2 drop-shadow-sm">
+                        {{ page.title }}
+                    </h1>
+                    <div class="w-24 h-1 bg-amber-600 mx-auto rounded-full"></div>
+                </div>
+
+                <!-- Page content -->
+                <div class="max-w-none text-gray-800 leading-relaxed font-serif text-justify flex-grow relative">
+                    <div>
+                        {{ processed_content|safe }}
+                    </div>
+                </div>
+
+
+
+                <!-- Choices -->
+                <div class="mt-6">
+                    {% if processed_options %}
+                        <div class="mt-auto border-t-2 border-amber-300 pt-8">
+                            <div class="flex flex-col gap-4 w-full">
+                                {% for option in processed_options %}
+                                    {% if option.choice_id %}
+                                    <a href="{% url 'choose_option' story.id option.choice_id %}"
+                                    class="group block p-2 pl-3 {% if option.is_debug %}bg-red-100 hover:bg-red-200 border-2 border-red-300 hover:border-red-500{% else %}bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 hover:border-amber-500{% endif %} rounded-lg transition-all duration-200 transform hover:scale-105 hover:shadow-lg"
+                                    hx-get="{% url 'choose_option' story.id option.choice_id %}"
+                                    hx-target="#dashboard-content"
+                                    hx-swap="innerHTML"
+                                    hx-push-url="{% url 'page_detail' story.id option.next_page %}">
+                                        <div class="">
+                                            <div class="flex justify-between items-center w-full {% if option.is_debug %}text-red-900 font-medium group-hover:text-red-800{% else %}text-amber-900 font-medium group-hover:text-amber-800{% endif %} leading-relaxed">
+                                                {{ option.text|safe }}
+                                            </div>
+                                        </div>
+                                    </a>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="mt-auto text-center border-t-2 border-amber-300 pt-8">
+                            <p class="text-xl font-serif text-amber-800 italic">The End</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Page number effect -->
+            <div class="bg-amber-900 h-6 flex items-center justify-end px-4">
+                <span class="text-amber-200 text-xs font-serif">{{ page.title }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function getScrollHeaders() {
+    return {'X-Scroll-Position': window.pageYOffset || document.documentElement.scrollTop};
+}
+
+// Restore scroll position if stored
+document.addEventListener('DOMContentLoaded', function() {
+    // Small delay to ensure layout is stable
+    setTimeout(function() {
+        const scrollPosition = parseInt(document.getElementById('dashboard-content').dataset.scrollPosition) || 0;
+        if (scrollPosition > 0) {
+            window.scrollTo(0, scrollPosition);
+        }
+    }, 10);
+});
+</script>

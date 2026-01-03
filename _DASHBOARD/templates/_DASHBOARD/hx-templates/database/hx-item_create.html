@@ -1,0 +1,55 @@
+<div class="flex w-full h-full">
+    <div class="w-full p-4">
+        <div class="max-w-2xl mx-auto p-4 bg-white rounded-lg shadow-md w-full">
+            <h2 class="text-2xl font-semibold mb-6">Create New Item</h2>
+            <form method="POST"
+                hx-post="{% url 'item_create_view' %}"
+                hx-target="#dashboard-content"
+                hx-swap="innerHTML">
+                {% csrf_token %}
+
+                <!-- Category -->
+                <div class="mb-4">
+                    <label for="{{ form.category.id_for_label }}" class="block text-gray-700 font-medium mb-2">Category</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}<p class="text-red-500 text-sm">{{ form.category.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Name -->
+                <div class="mb-4">
+                    <label for="{{ form.name.id_for_label }}" class="block text-gray-700 font-medium mb-2">Item Name</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<p class="text-red-500 text-sm">{{ form.name.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Slug -->
+                <div class="mb-4">
+                    <label for="{{ form.slug.id_for_label }}" class="block text-gray-700 font-medium mb-2">Item Slug</label>
+                    {{ form.slug }}
+                    {% if form.slug.errors %}<p class="text-red-500 text-sm">{{ form.slug.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label for="{{ form.description.id_for_label }}" class="block text-gray-700 font-medium mb-2">Description</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}<p class="text-red-500 text-sm">{{ form.description.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Non-field errors -->
+                {% if form.non_field_errors %}<p class="text-red-500 text-sm">{{ form.non_field_errors }}</p>{% endif %}
+
+                <div class="flex justify-end">
+                    <button
+                            hx-get="{% url 'item_database_view' %}?user_items=true"
+                            hx-target="#dashboard-content"
+                            hx-swap="innerHTML"
+                            class="mr-3 px-6 py-2 bg-neutral-300 text-neutral-900 rounded-md hover:bg-neutral-400 cursor-pointer">
+                            Cancel
+                        </button>
+                    <button type="submit" class="px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 cursor-pointer">Create Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

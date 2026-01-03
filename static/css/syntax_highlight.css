@@ -1,0 +1,132 @@
+/* Syntax Highlighting for CYOA Content Editor */
+
+.syntax-editor-container {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.syntax-highlight-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0.375rem 0.75rem; /* Match textarea padding */
+    margin: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #374151; /* Default text color (gray-700) */
+    pointer-events: none;
+    z-index: 3; /* Higher than textarea */
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    tab-size: 4;
+}
+
+.syntax-textarea {
+    position: relative;
+    z-index: 2;
+    background: white !important;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    tab-size: 4 !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    resize: none !important; /* Disable manual resize */
+    min-height: 160px; /* Minimum height */
+    overflow: hidden !important; /* Prevent scrolling */
+    color: transparent !important; /* Hide the plain text */
+    caret-color: black !important; /* Keep cursor visible */
+}
+
+/* Syntax highlighting colors */
+.syntax-highlight-overlay span.quote-default {
+    color: #1f2937 !important; /* gray-800 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay span.quote-info {
+    color: #1e40af !important; /* blue-800 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay span.quote-success {
+    color: #166534 !important; /* green-800 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay span.quote-positive {
+    color: #064e3b !important; /* emerald-800 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay span.quote-failure {
+    color: #991b1b !important; /* red-800 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay span.quote-warning {
+    color: #9a3412 !important; /* orange-800 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay span.quote-negative {
+    color: #9f1239 !important; /* rose-800 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay span.quote-victory {
+    color: #92400e !important; /* yellow-800 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay .small-caps {
+    color: #9a3412; /* orange-800 */
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.syntax-highlight-overlay .italic-text {
+    color: #7c2d12; /* orange-900 */
+    font-style: italic;
+}
+
+.syntax-highlight-overlay .bold-text {
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay .condition {
+    color: #166534; /* green-800 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay .quote {
+    color: #7c2d12; /* orange-900 */
+    font-weight: bold;
+}
+
+.syntax-highlight-overlay .placeholder {
+    color: #be185d; /* pink-700 */
+}
+
+.syntax-highlight-overlay .enemy-tag {
+    color: #7c2d12; /* orange-900 */
+}
+
+/* Ensure proper scrolling sync */
+.syntax-editor-container {
+    overflow: hidden;
+}
+
+.syntax-textarea:focus {
+    outline: 2px solid #6366f1; /* indigo-500 */
+    outline-offset: 2px;
+}

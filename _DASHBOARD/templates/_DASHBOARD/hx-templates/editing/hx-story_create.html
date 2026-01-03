@@ -1,0 +1,84 @@
+<div class="flex w-full h-full">
+    <div class="w-full p-4">
+        <div class="max-w-2xl mx-auto p-4 bg-white rounded-lg shadow-md w-full">
+            <h2 class="text-2xl font-semibold mb-6">Create New Story</h2>
+
+            <form method="POST" enctype="multipart/form-data"
+                hx-post="{% url 'story_create_view' %}"
+                hx-target="#dashboard-content"
+                hx-swap="innerHTML">
+                {% csrf_token %}
+                
+                <!-- Title -->
+                <div class="mb-4">
+                    <label for="{{ form.title.id_for_label }}" class="block text-gray-700 font-medium mb-2">Title</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}<p class="text-red-500 text-sm">{{ form.title.errors.0 }}</p>{% endif %}
+                </div>
+                
+                <!-- Image -->
+                <div class="mb-4">
+                    <label for="{{ form.image.id_for_label }}" class="block text-gray-700 font-medium mb-2">Cover Image</label>
+                    {{ form.image }}
+                    {% if form.image.errors %}<p class="text-red-500 text-sm">{{ form.image.errors.0 }}</p>{% endif %}
+                </div>
+                
+                <!-- Authors -->
+                <div class="mb-4">
+                    <label for="{{ form.authors.id_for_label }}" class="block text-gray-700 font-medium mb-2">Authors</label>
+                    {{ form.authors }}
+                    {% if form.authors.errors %}<p class="text-red-500 text-sm">{{ form.authors.errors.0 }}</p>{% endif %}
+                </div>
+                
+                <!-- Genre, Maturity Rating, Difficulty Level (same line) -->
+                <div class="flex space-x-4 mb-4 gap-4">
+                    <div class="flex-1">
+                        <label for="{{ form.genre.id_for_label }}" class="block text-gray-700 font-medium mb-2">Genre</label>
+                        {{ form.genre }}
+                        {% if form.genre.errors %}<p class="text-red-500 text-sm">{{ form.genre.errors.0 }}</p>{% endif %}
+                    </div>
+                    <div class="flex-1">
+                        <label for="{{ form.maturity_rating.id_for_label }}" class="block text-gray-700 font-medium mb-2">Maturity Rating</label>
+                        {{ form.maturity_rating }}
+                        {% if form.maturity_rating.errors %}<p class="text-red-500 text-sm">{{ form.maturity_rating.errors.0 }}</p>{% endif %}
+                    </div>
+                    <div class="flex-1">
+                        <label for="{{ form.difficulty_level.id_for_label }}" class="block text-gray-700 font-medium mb-2">Difficulty Level</label>
+                        {{ form.difficulty_level }}
+                        {% if form.difficulty_level.errors %}<p class="text-red-500 text-sm">{{ form.difficulty_level.errors.0 }}</p>{% endif %}
+                    </div>
+                </div>
+                
+                <!-- Short Description -->
+                <div class="mb-4">
+                    <label for="{{ form.short_description.id_for_label }}" class="block text-gray-700 font-medium mb-2">Short Description</label>
+                    {{ form.short_description }}
+                    {% if form.short_description.errors %}<p class="text-red-500 text-sm">{{ form.short_description.errors.0 }}</p>{% endif %}
+                </div>
+                
+                <!-- Description (replaces your 'content') -->
+                <div class="mb-4">
+                    <label for="{{ form.description.id_for_label }}" class="block text-gray-700 font-medium mb-2">Description</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}<p class="text-red-500 text-sm">{{ form.description.errors.0 }}</p>{% endif %}
+                </div>
+                
+                <!-- Non-field errors -->
+                {% if form.non_field_errors %}<p class="text-red-500 text-sm">{{ form.non_field_errors }}</p>{% endif %}
+                
+                <div class="flex justify-end">
+                    <button type="button"
+                        hx-get="{% url 'dashboard_home_view' %}"
+                        hx-target="#dashboard-content"
+                        hx-swap="innerHTML"
+                        class="px-6 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 mr-2 cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer">Create Story</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="w-[300px]"></div>

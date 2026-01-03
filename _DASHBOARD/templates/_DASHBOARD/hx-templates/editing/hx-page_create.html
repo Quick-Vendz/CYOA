@@ -1,0 +1,49 @@
+<div class="flex w-full h-full">
+    <div class="w-full p-4">
+        <div class="max-w-2xl mx-auto p-4 bg-white rounded-lg shadow-md w-full">
+            <h2 class="text-2xl font-semibold mb-6">Create New Page</h2>
+            <form method="POST"
+                hx-post="{% url 'page_create_view' story.id %}"
+                hx-target="#dashboard-content"
+                hx-swap="innerHTML">
+                {% csrf_token %}
+                
+                <!-- Hidden fields -->
+                {{ form.effects }}
+                <input type="hidden" name="status" value="draft">
+                
+                <!-- Title -->
+                <div class="mb-4">
+                    <label for="{{ form.title.id_for_label }}" class="block text-gray-700 font-medium mb-2">Title</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}<p class="text-red-500 text-sm">{{ form.title.errors.0|safe }}</p>{% endif %}
+                </div>
+                
+                <!-- Content -->
+                <div class="mb-4">
+                    <label for="{{ form.content.id_for_label }}" class="block text-gray-700 font-medium mb-2">Content</label>
+                    {{ form.content }}
+                    {% if form.content.errors %}<p class="text-red-500 text-sm">{{ form.content.errors.0 }}</p>{% endif %}
+                </div>
+
+                <!-- Effects -->
+                <div class="mb-4">
+                    <label for="{{ form.effects_input.id_for_label }}" class="block text-gray-700 font-medium mb-2">Effects</label>
+                    {{ form.effects_input }}
+                    {% if form.effects_input.errors %}<p class="text-red-500 text-sm">{{ form.effects_input.errors.0 }}</p>{% endif %}
+                </div>
+
+                
+                
+                <!-- Non-field errors -->
+                {% if form.non_field_errors %}<p class="text-red-500 text-sm">{{ form.non_field_errors }}</p>{% endif %}
+                
+                <div class="flex justify-end">
+                    <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer">Create Page</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% include 'components/editing_sidebar.html' %}

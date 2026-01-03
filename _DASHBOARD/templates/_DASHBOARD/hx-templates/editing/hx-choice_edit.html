@@ -1,0 +1,80 @@
+<div class="flex w-full h-full">
+    <div class="w-full p-4">
+        <div class="max-w-2xl mx-auto p-4 bg-white rounded-lg shadow-md">
+            <h2 class="text-2xl font-semibold mb-6">Edit Choice - {{ page.title }}</h2>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Choice Text -->
+                <div class="mb-4">
+                    <label for="{{ form.text.id_for_label }}" class="block text-gray-700 font-medium mb-2">Choice Text</label>
+                    {{ form.text }}
+                    {% if form.text.errors %}<p class="text-red-500 text-sm">{{ form.text.errors.0 }}</p>{% endif %}
+                </div>
+                
+                <!-- Next Page with New Page Option -->
+                <div x-data="{ showNewPage: false }" class="mb-4">
+                    <label for="{{ form.next_page.id_for_label }}" class="block text-gray-700 font-medium mb-2">Leads to Page</label>
+                    <select name="next_page" id="{{ form.next_page.id_for_label }}" class="mt-1 px-3 py-1.5 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" x-on:change="showNewPage = $event.target.value === 'NEW_PAGE'; document.getElementById('next-page-error').style.display = 'none'">
+                        <option value="">---------</option>
+                        <option value="NEW_PAGE" class="font-bold">New Page</option>
+                        {% for page in pages %}
+                            <option value="{{ page.pk }}" {% if form.next_page.value == page.pk %}selected{% endif %}>{{ page.title }}</option>
+                        {% endfor %}
+                    </select>
+                    <div id="next-page-error">
+                        {% if form.next_page.errors %}<p class="text-red-500 text-sm">{{ form.next_page.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <div x-show="showNewPage" class="mt-4">
+                        <label for="new-page" class="block text-gray-700 font-medium mb-2">New Page Name <span x-show="showNewPage" class="text-red-500">*</span></label>
+                        <input name="new_page_name" id="new-page" type="text" :required="showNewPage" class="mt-1 px-3 py-1.5 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <!-- Effects -->
+                        <label for="{{ form.effects_input.id_for_label }}" class="block text-gray-700 font-medium mb-2 mt-4">Effects</label>
+                        {{ form.effects_input }}
+                        {% if form.effects_input.errors %}<p class="text-red-500 text-sm">{{ form.effects_input.errors.0 }}</p>{% endif %}
+                    </div>
+                </div>
+                
+                <!-- Non-field errors -->
+                {% if form.non_field_errors %}<p class="text-red-500 text-sm">{{ form.non_field_errors }}</p>{% endif %}
+                <div class="flex justify-between">
+                    <button type="button" 
+                        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+                        hx-delete="{% url 'choice_delete_view' choice.id %}"
+                        hx-target="#dashboard-content"
+                        hx-swap="innerHTML"
+                        hx-push-url="true"
+                        class="px-6 py-2 bg-rose-600 text-white rounded-md hover:bg-rose-700 cursor-pointer">
+                        Delete
+                    </button>
+                    <div class="flex justify-end space-x-2">
+                        <button type="button" 
+                            hx-get="{% url 'page_edit_view' page.id %}"
+                            hx-target="#dashboard-content"
+                            hx-swap="innerHTML"
+                            hx-push-url="true" 
+                            class="px-6 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 cursor-pointer">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer">Update Choice</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% include 'components/editing_sidebar.html' %}
+
+<script>
+function selectExistingPage(pageId) {
+    const select = document.getElementById('{{ form.next_page.id_for_label }}');
+    select.value = pageId;
+    select.dispatchEvent(new Event('change'));
+    document.getElementById('next-page-error').style.display = 'none';
+}
+</script>
