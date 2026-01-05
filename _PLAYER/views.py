@@ -602,17 +602,17 @@ def page_detail(request, story_id, page_id):
         PlayerStat.objects.get_or_create(
             player_save=player_save,
             slug='skill',
-            defaults={'name': 'Skill', 'current_value': 6, 'max_value': 12, 'min_value': 1, 'starting_value': 6}
+            defaults={'name': 'Skill', 'current_value': 12, 'max_value': 12, 'min_value': 1, 'starting_value': 12}
         )
         PlayerStat.objects.get_or_create(
             player_save=player_save,
             slug='stamina',
-            defaults={'name': 'Stamina', 'current_value': 12, 'max_value': 24, 'min_value': 0, 'starting_value': 12}
+            defaults={'name': 'Stamina', 'current_value': 24, 'max_value': 24, 'min_value': 0, 'starting_value': 24}
         )
         PlayerStat.objects.get_or_create(
             player_save=player_save,
             slug='luck',
-            defaults={'name': 'Luck', 'current_value': 6, 'max_value': 12, 'min_value': 0, 'starting_value': 6}
+            defaults={'name': 'Luck', 'current_value': 12, 'max_value': 12, 'min_value': 0, 'starting_value': 12}
         )
         PlayerStat.objects.get_or_create(
             player_save=player_save,
@@ -647,9 +647,16 @@ def page_detail(request, story_id, page_id):
     var_dict = {**player_save.global_vars, **visited_page.page_vars}
     
     if is_preview:
-        # For preview, use story stat starting values
-        for story_stat in story.storystat_set.all():
-            var_dict[f'stat.{story_stat.stat.slug}'] = story_stat.get_starting_value()
+        if player_save.global_vars.get('debug', False):
+            # Use debug starting values
+            var_dict['stat.skill'] = 12
+            var_dict['stat.stamina'] = 24
+            var_dict['stat.luck'] = 12
+            var_dict['stat.fear'] = 0
+        else:
+            # For preview, use story stat starting values
+            for story_stat in story.storystat_set.all():
+                var_dict[f'stat.{story_stat.stat.slug}'] = story_stat.get_starting_value()
     else:
         # Add current stat values from PlayerStat models
         from .models import PlayerStat
@@ -668,8 +675,14 @@ def page_detail(request, story_id, page_id):
     var_dict = {**player_save.global_vars, **visited_page.page_vars}
     # Re-add stat values after update
     if is_preview:
-        for story_stat in story.storystat_set.all():
-            var_dict[f'stat.{story_stat.stat.slug}'] = story_stat.get_starting_value()
+        if player_save.global_vars.get('debug', False):
+            var_dict['stat.skill'] = 12
+            var_dict['stat.stamina'] = 24
+            var_dict['stat.luck'] = 12
+            var_dict['stat.fear'] = 0
+        else:
+            for story_stat in story.storystat_set.all():
+                var_dict[f'stat.{story_stat.stat.slug}'] = story_stat.get_starting_value()
     else:
         for stat in player_stats:
             var_dict[f'stat.{stat.slug}'] = stat.current_value

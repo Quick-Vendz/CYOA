@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.db import models
-from ..models import Genre, Story, Page, Option, Stat, StoryStat, get_used_stats_from_page
+from ..models import Genre, Story, Page, Option, Stat, StoryStat
+from ..signals import get_used_stats_from_page
 from ..forms import StoryForm, PageForm, OptionForm, StatForm, ItemForm
 from natsort import natsorted
 import re
