@@ -49,7 +49,7 @@ Core Functions:
 - toss(num_coins=None, var_name=None): Tosses coins, returns "heads"/"tails" for toss() or numbers for toss(num_coins)
   Example: toss() - returns "heads" or "tails", toss(3) - returns 0-3 (heads count), toss(2, luck_test) - stores result in page_vars["luck_test"]
 
-- check(stat_value, target): Performs a stat check, sets success/failure/check/roll page vars
+- check(stat_value, target): Performs a stat check, sets pass/fail/check/roll page vars
   Example: check(stat.luck, 12) - compares luck against 1-12 roll
 
 - stat(name, min_val, max_val): Gets or creates a player stat, returns current value
@@ -183,10 +183,10 @@ def apply_effects(effects, var_dict, player_save, visited_page):
         roll_result = random.randint(1, target)
         success = stat_value >= roll_result
         visited_page.page_vars['roll'] = roll_result
-        visited_page.page_vars['success'] = success
-        visited_page.page_vars['failure'] = not success
+        visited_page.page_vars['pass'] = success
+        visited_page.page_vars['fail'] = not success
         visited_page.page_vars['check'] = True
-        notifications.append(f"🎲 Luck check: {stat_value} vs {roll_result} - {'Success!' if success else 'Failure!'}")
+        notifications.append(f"🎲 Luck check: {stat_value} vs {roll_result} - {'Pass!' if success else 'Fail!'}")
         return roll_result
     
     def stat(name, min_val, max_val):

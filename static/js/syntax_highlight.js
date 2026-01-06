@@ -139,7 +139,7 @@ function highlightSyntax(text) {
 
         // Quote keywords: #positive>, #warning>, etc.
         {
-            regex: /#(positive|success|failure|warning|info|negative|victory)&gt;(.*)$/gm,
+            regex: /#(positive|success|failure|warning|info|negative|victory)\s*&gt;(.*)$/gm,
             replacement: '<span class="quote-$1">#$1&gt;</span>$2'
         },
 
@@ -167,9 +167,9 @@ function highlightSyntax(text) {
             replacement: '<span class="bold-text">*$1*</span>'
         },
 
-        // Status conditions: [success]: and [failure]: (with or without effects)
+        // Status conditions: [pass]: and [fail]: (with or without effects)
         {
-            regex: /\[(success|failure)\](\(([^)]*)\))?:/g,
+            regex: /\[(pass|fail)\](\(([^)]*)\))?:/g,
             replacement: function(match, status) {
                 return '<span class="quote-' + status + '">' + match + '</span>';
             }
@@ -177,7 +177,7 @@ function highlightSyntax(text) {
 
         // General conditions: [condition](effect): or [condition]:
         {
-            regex: /\[(?!(success|failure))([^\]]+)\](\(([^)]*)\))?:/g,
+            regex: /\[(?!(pass|fail))([^\]]+)\](\(([^)]*)\))?:/g,
             replacement: function(match) {
                 return '<span class="text-indigo-500">' + match + '</span>';
             }
