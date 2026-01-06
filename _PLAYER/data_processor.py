@@ -219,7 +219,10 @@ def evaluate_single_condition(part, player_save, var_dict, page_vars, is_preview
         
         value = evaluate_expression(var, player_save, page_vars, var_dict, is_preview)
         
-        is_true = bool(value)
+        if var == 'toss':
+            is_true = value is not None
+        else:
+            is_true = bool(value)
     
     if negate:
         is_true = not is_true

@@ -160,19 +160,23 @@ def apply_effects(effects, var_dict, player_save, visited_page):
     def toss(num_coins=None, var_name=None):
         import random
         if num_coins is None:
-            # toss() - return "heads" or "tails"
-            result = "heads" if random.choice([True, False]) else "tails"
+            # toss() - return "heads" or "tails", set toss to 0 or 1, and set 'heads' or 'tails' to True
+            is_heads = random.choice([True, False])
+            result = "heads" if is_heads else "tails"
+            toss_value = 1 if is_heads else 0
+            visited_page.page_vars['toss'] = toss_value
+            if var_name:
+                visited_page.page_vars[var_name] = toss_value
+            visited_page.page_vars[result] = True  # set 'heads' or 'tails' to True
         else:
-            # toss(num_coins) or toss(num_coins, var_name) - return numbers
+            # toss(num_coins) - return number of heads, set toss to number of heads
             if num_coins == 1:
                 result = 1 if random.choice([True, False]) else 0
             else:
                 result = sum(1 for _ in range(num_coins) if random.choice([True, False]))
-        if var_name:
-            visited_page.page_vars[var_name] = result
-        else:
             visited_page.page_vars['toss'] = result
-        visited_page.page_vars['tossed'] = True
+            if var_name:
+                visited_page.page_vars[var_name] = result
         return result
     
     def check(stat_value, target):
